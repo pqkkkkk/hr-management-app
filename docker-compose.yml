@@ -1,0 +1,95 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:13
+    container_name: hr-management-postgres
+    environment:
+      - POSTGRES_DB=hr_management_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=pqkiet854A@
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - hr-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  hr-server-spring:
+    build:
+      context: ./hr-management-server-spring
+      dockerfile: Dockerfile
+    container_name: hr-management-server-spring
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - DATABASE_URL=jdbc:postgresql://postgres:5432/hr_management_db
+      - DATABASE_USERNAME=postgres
+      - DATABASE_PASSWORD=pqkiet854A@
+      # GCP Credentials Configuration
+      - GCS_CREDENTIALS_PATH=/app/gcs-credentials.json
+      - GOOGLE_APPLICATION_CREDENTIALS=/app/gcs-credentials.json
+    volumes:
+      # Mount the credentials file from host to container
+      - ./hr-management-server-spring/src/main/resources/gcs-credentials.json:/app/gcs-credentials.json
+    ports:
+      - "8080:8080"
+    networks:
+      - hr-network
+
+  hr-server-dotnet:
+    build:
+      context: ./hr-management-server-dotnet
+      dockerfile: Dockerfile
+    container_name: hr-management-server-dotnet
+    depends_on:
+      postgres:
+        condition: service_healthy
+      hr-server-spring:
+        condition: service_started
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:5177
+      # DB Connection (Matches postgres service credentials)
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=hr_management_db;Username=postgres;Password=pqkiet854A@
+      # Service-to-Service communication (DotNET -> Spring)
+      - ExternalServices__SpringBootApi__BaseUrl=http://hr-server-spring:8080/internal/api/v1
+    ports:
+      - "5177:5177"
+    networks:
+      - hr-network
+
+  hr-client:
+    build:
+      context: ./hr-management-client
+      dockerfile: Dockerfile
+      args:
+        # Browser-side API URLs (exposed to host)
+        - REACT_APP_SPRING_API_BASE_URL=http://localhost:8080/api
+        - REACT_APP_SPRING_API_VERSION=v1
+        - REACT_APP_DOTNET_API_BASE_URL=http://localhost:5177/api
+        - REACT_APP_DOTNET_API_VERSION=v1
+        - REACT_APP_API_TYPE=REST
+        - REACT_APP_AUTH_API_TYPE=REST
+    container_name: hr-management-client
+    depends_on:
+      - hr-server-spring
+      - hr-server-dotnet
+    ports:
+      - "3000:3000"
+    networks:
+      - hr-network
+
+networks:
+  hr-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
