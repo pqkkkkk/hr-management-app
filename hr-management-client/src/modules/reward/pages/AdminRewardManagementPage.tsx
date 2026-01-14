@@ -90,62 +90,135 @@ interface OverviewTabProps {
     totalUsers: number;
 }
 
-const OverviewTab: React.FC<OverviewTabProps> = ({ program, totalUsers }) => (
-    <div className="space-y-6">
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            <StatCard
-                icon={<Calendar size={24} className="text-blue-600" />}
-                label="Ngày bắt đầu"
-                value={new Date(program.startDate).toLocaleDateString("vi-VN")}
-                colorClass="bg-blue-50 text-blue-900"
-            />
-            <StatCard
-                icon={<Calendar size={24} className="text-purple-600" />}
-                label="Ngày kết thúc"
-                value={new Date(program.endDate).toLocaleDateString("vi-VN")}
-                colorClass="bg-purple-50 text-purple-900"
-            />
-            <StatCard
-                icon={<Users size={24} className="text-green-600" />}
-                label="Người tham gia"
-                value={totalUsers}
-                colorClass="bg-green-50 text-green-900"
-            />
-            <StatCard
-                icon={<Award size={24} className="text-orange-600" />}
-                label="Số chính sách"
-                value={program.policies?.length || 0}
-                colorClass="bg-orange-50 text-orange-900"
-            />
-        </div>
+const OverviewTab: React.FC<OverviewTabProps> = ({ program, totalUsers }) => {
+    const [imgError, setImgError] = useState(false);
 
-        {/* Description */}
-        <div className="bg-white rounded-lg p-6 border">
-            <h3 className="text-lg font-semibold mb-3">Mô tả chương trình</h3>
-            <p className="text-gray-600">{program.description || "Chưa có mô tả"}</p>
-        </div>
-
-        {/* Quick Policy Summary */}
-        <div className="bg-white rounded-lg p-6 border">
-            <h3 className="text-lg font-semibold mb-4">Tổng quan chính sách tích điểm</h3>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {program.policies?.map((policy, idx) => (
-                    <div key={idx} className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
-                        <div className="font-medium text-blue-900 mb-1">
-                            {policy.policyType === "NOT_LATE" && "🕐 Không đi trễ"}
-                            {policy.policyType === "OVERTIME" && "⏰ Làm thêm giờ"}
-                            {policy.policyType === "FULL_ATTENDANCE" && "📅 Làm đủ công"}
+    return (
+        <div className="space-y-6">
+            {/* Banner Section */}
+            <div className="relative w-full h-56 rounded-xl overflow-hidden shadow-lg group">
+                {!imgError && program.bannerUrl ? (
+                    <>
+                        <img
+                            src={program.bannerUrl}
+                            alt={program.name}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            onError={() => setImgError(true)}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end">
+                            <div className="p-6 text-white w-full">
+                                <h2 className="text-3xl font-bold mb-1 shadow-sm">{program.name}</h2>
+                                <p className="text-white/90 font-medium text-lg drop-shadow-md line-clamp-1">{program.description}</p>
+                            </div>
                         </div>
-                        <div className="text-sm text-blue-700">
-                            +{policy.pointsPerUnit} điểm / {policy.unitValue} {policy.policyType === "OVERTIME" ? "phút" : "ngày"}
+                    </>
+                ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 flex flex-col items-center justify-center relative overflow-hidden">
+                        {/* Decorative circles */}
+                        <div className="absolute top-0 right-0 -mt-20 -mr-20 w-80 h-80 rounded-full bg-white/10 blur-3xl"></div>
+                        <div className="absolute bottom-0 left-0 -mb-20 -ml-20 w-60 h-60 rounded-full bg-white/10 blur-2xl"></div>
+
+                        <div className="relative z-10 text-center p-6">
+                            <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-inner border border-white/30">
+                                <Award size={32} className="text-white" />
+                            </div>
+                            <h3 className="text-3xl font-bold text-white mb-2">{program.name}</h3>
+                            <div className="h-1 w-20 bg-white/30 mx-auto rounded-full mb-3"></div>
+                            <p className="text-blue-100 max-w-lg mx-auto line-clamp-2">{program.description || "Chương trình khen thưởng nhân viên"}</p>
                         </div>
                     </div>
-                ))}
+                )}
+            </div>
+
+            {/* Stats Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <StatCard
+                    icon={<Calendar size={24} className="text-blue-600" />}
+                    label="Ngày bắt đầu"
+                    value={new Date(program.startDate).toLocaleDateString("vi-VN")}
+                    colorClass="bg-blue-50 text-blue-900"
+                />
+                <StatCard
+                    icon={<Calendar size={24} className="text-purple-600" />}
+                    label="Ngày kết thúc"
+                    value={new Date(program.endDate).toLocaleDateString("vi-VN")}
+                    colorClass="bg-purple-50 text-purple-900"
+                />
+                <StatCard
+                    icon={<Users size={24} className="text-green-600" />}
+                    label="Người tham gia"
+                    value={totalUsers}
+                    colorClass="bg-green-50 text-green-900"
+                />
+                <StatCard
+                    icon={<Award size={24} className="text-orange-600" />}
+                    label="Số chính sách"
+                    value={program.policies?.length || 0}
+                    colorClass="bg-orange-50 text-orange-900"
+                />
+            </div>
+
+            {/* Description */}
+            <div className="bg-white rounded-lg p-6 border">
+                <h3 className="text-lg font-semibold mb-3">Mô tả chương trình</h3>
+                <p className="text-gray-600">{program.description || "Chưa có mô tả"}</p>
+            </div>
+
+            {/* Quick Policy Summary */}
+            <div className="bg-white rounded-lg p-6 border">
+                <h3 className="text-lg font-semibold mb-4">Tổng quan chính sách tích điểm</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {program.policies?.map((policy, idx) => (
+                        <div key={idx} className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg">
+                            <div className="font-medium text-blue-900 mb-1">
+                                {policy.policyType === "NOT_LATE" && "🕐 Không đi trễ"}
+                                {policy.policyType === "OVERTIME" && "⏰ Làm thêm giờ"}
+                                {policy.policyType === "FULL_ATTENDANCE" && "📅 Làm đủ công"}
+                            </div>
+                            <div className="text-sm text-blue-700">
+                                +{policy.pointsPerUnit} điểm / {policy.unitValue} {policy.policyType === "OVERTIME" ? "phút" : "ngày"}
+                            </div>
+                        </div>
+                    ))}
+                </div>
             </div>
         </div>
-    </div>
-);
+    );
+};
+
+// Reward Item Card Component
+interface RewardItemCardProps {
+    item: RewardItem;
+}
+
+const RewardItemCard: React.FC<RewardItemCardProps> = ({ item }) => {
+    const [imgError, setImgError] = useState(false);
+
+    return (
+        <div className="border rounded-lg overflow-hidden hover:shadow-md transition">
+            {!imgError && item.imageUrl ? (
+                <img
+                    src={item.imageUrl}
+                    alt={item.name}
+                    className="w-full h-32 object-cover"
+                    onError={() => setImgError(true)}
+                />
+            ) : (
+                <div className="w-full h-32 bg-gradient-to-r from-pink-100 to-purple-100 flex items-center justify-center">
+                    <Gift size={40} className="text-pink-300" />
+                </div>
+            )}
+            <div className="p-4">
+                <h4 className="font-medium">{item.name}</h4>
+                <p className="text-sm text-gray-500 line-clamp-2">{item.name}</p>
+                <div className="mt-2 flex items-center justify-between">
+                    <span className="text-lg font-bold text-blue-600">{item.requiredPoints} điểm</span>
+                    <span className="text-xs text-gray-400">Còn {item.quantity || "∞"}</span>
+                </div>
+            </div>
+        </div>
+    );
+};
 
 // Policies Tab Component
 interface PoliciesTabProps {
@@ -203,23 +276,7 @@ const PoliciesTab: React.FC<PoliciesTabProps> = ({ policies, items }) => (
             ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {items.map((item) => (
-                        <div key={item.rewardItemId} className="border rounded-lg overflow-hidden hover:shadow-md transition">
-                            {item.imageUrl ? (
-                                <img src={item.imageUrl} alt={item.name} className="w-full h-32 object-cover" />
-                            ) : (
-                                <div className="w-full h-32 bg-gradient-to-r from-pink-100 to-purple-100 flex items-center justify-center">
-                                    <Gift size={40} className="text-pink-300" />
-                                </div>
-                            )}
-                            <div className="p-4">
-                                <h4 className="font-medium">{item.name}</h4>
-                                <p className="text-sm text-gray-500 line-clamp-2">{item.name}</p>
-                                <div className="mt-2 flex items-center justify-between">
-                                    <span className="text-lg font-bold text-blue-600">{item.requiredPoints} điểm</span>
-                                    <span className="text-xs text-gray-400">Còn {item.quantity || "∞"}</span>
-                                </div>
-                            </div>
-                        </div>
+                        <RewardItemCard key={item.rewardItemId} item={item} />
                     ))}
                 </div>
             )}

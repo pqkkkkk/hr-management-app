@@ -1,9 +1,9 @@
 // Common types used across the application
 export type ApiType = 'REST' | 'MOCK';
 
-export type UserRole = 'EMPLOYEE' | 'MANAGER' | 'HR' | 'ADMIN';
+export type UserRole = 'EMPLOYEE' | 'MANAGER' | 'ADMIN';
 
-export const USER_ROLES: UserRole[] = ['EMPLOYEE', 'MANAGER', 'HR', 'ADMIN'];
+export const USER_ROLES: UserRole[] = ['EMPLOYEE', 'MANAGER', 'ADMIN'];
 
 export type ActivityStatus = 'UPCOMING' | 'ONGOING' | 'COMPLETED';
 

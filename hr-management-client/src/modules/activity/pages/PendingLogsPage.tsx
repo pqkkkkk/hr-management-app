@@ -57,7 +57,12 @@ const PendingLogsPage: React.FC = () => {
                 toast.error(response.message || "Có lỗi xảy ra");
             }
         } catch (error) {
-            toast.error("Đã có lỗi xảy ra");
+            const errorMessage =
+                error?.response?.data?.message ||
+                error?.message ||
+                "Có lỗi xảy ra khi phê duyệt kết quả";
+
+            toast.error(errorMessage);
         } finally {
             setProcessingIds((prev) => {
                 const next = new Set(prev);
@@ -82,7 +87,12 @@ const PendingLogsPage: React.FC = () => {
                 toast.error(response.message || "Có lỗi xảy ra");
             }
         } catch (error) {
-            toast.error("Đã có lỗi xảy ra");
+            const errorMessage =
+                error?.response?.data?.message ||
+                error?.message ||
+                "Có lỗi xảy ra khi từ chối kết quả";
+
+            toast.error(errorMessage);
         } finally {
             setProcessingIds((prev) => {
                 const next = new Set(prev);

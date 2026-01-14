@@ -26,6 +26,7 @@ export interface ActivityListPageProps {
     showCreateButton?: boolean;
     myActivitiesOnly?: boolean;
     fetchIsRegistered?: boolean;
+    showSearchFilter?: boolean;
     fetchFn?: (filter: ActivityFilterType) => Promise<ApiResponse<Page<Activity>>>;
 }
 
@@ -37,6 +38,7 @@ const ActivityListPage: React.FC<ActivityListPageProps> = ({
     showCreateButton = false,
     myActivitiesOnly = false,
     fetchIsRegistered = false,
+    showSearchFilter = true,
     fetchFn,
 }) => {
     const navigate = useNavigate();
@@ -46,7 +48,7 @@ const ActivityListPage: React.FC<ActivityListPageProps> = ({
 
     const canCreateActivity =
         showCreateButton &&
-        (user?.role === "MANAGER" || user?.role === "HR" || user?.role === "ADMIN");
+        (user?.role === "MANAGER" || user?.role === "ADMIN");
 
     // Query state
     const { query, updateQuery } = useQuery<ActivityFilterType>({
@@ -58,10 +60,10 @@ const ActivityListPage: React.FC<ActivityListPageProps> = ({
     // Fetch function
     const fetchActivities = useMemo(() => {
         if (fetchFn) return fetchFn;
-        if (myActivitiesOnly) return activityApi.getMyActivities.bind(activityApi, user?.userId);
-        if (fetchIsRegistered) return activityApi.getActivities.bind(activityApi, user?.userId);
-        return activityApi.getActivities.bind(activityApi);
-    }, [activityApi, myActivitiesOnly, fetchFn]);
+        if (myActivitiesOnly) return activityApi.getMyActivities.bind(activityApi, user?.userId, query);
+        if (fetchIsRegistered) return activityApi.getActivities.bind(activityApi, user?.userId, query);
+        return activityApi.getActivities.bind(activityApi, query);
+    }, [activityApi, myActivitiesOnly, fetchFn, user?.userId, query]);
 
     // Fetch data
     const {
@@ -165,6 +167,7 @@ const ActivityListPage: React.FC<ActivityListPageProps> = ({
                 }}
                 onFilterChange={handleFilterChange}
                 showStatusFilter={showStatusFilter}
+                showSearchFilter={showSearchFilter}
             />
 
             {/* Content */}

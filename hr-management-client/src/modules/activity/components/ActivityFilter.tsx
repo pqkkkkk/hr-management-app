@@ -10,11 +10,12 @@ interface ActivityFilterProps {
     };
     onFilterChange: (filters: any) => void;
     showStatusFilter?: boolean;
+    showSearchFilter?: boolean;
 }
 
 const statusOptions = [
     { value: "", label: "Tất cả trạng thái" },
-    { value: ActivityStatus.OPEN, label: "Đang diễn ra" },
+    { value: ActivityStatus.IN_PROGRESS, label: "Đang diễn ra" },
     { value: ActivityStatus.DRAFT, label: "Nháp" },
     { value: ActivityStatus.CLOSED, label: "Đã đóng" },
     { value: ActivityStatus.COMPLETED, label: "Hoàn thành" },
@@ -29,6 +30,7 @@ const ActivityFilter: React.FC<ActivityFilterProps> = ({
     filters,
     onFilterChange,
     showStatusFilter = true,
+    showSearchFilter = true,
 }) => {
     const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         onFilterChange({ ...filters, search: e.target.value });
@@ -46,21 +48,23 @@ const ActivityFilter: React.FC<ActivityFilterProps> = ({
         <div className="bg-white rounded-lg shadow-sm border border-gray-100 p-4 mb-6">
             <div className="flex flex-wrap gap-4 items-center">
                 {/* Search Input */}
-                <div className="flex-1 min-w-[250px]">
-                    <div className="relative">
-                        <Search
-                            size={18}
-                            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
-                        />
-                        <input
-                            type="text"
-                            placeholder="Tìm kiếm hoạt động..."
-                            value={filters.search || ""}
-                            onChange={handleSearchChange}
-                            className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                        />
+                {showSearchFilter && (
+                    <div className="flex-1 min-w-[250px]">
+                        <div className="relative">
+                            <Search
+                                size={18}
+                                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                            />
+                            <input
+                                type="text"
+                                placeholder="Tìm kiếm hoạt động..."
+                                value={filters.search || ""}
+                                onChange={handleSearchChange}
+                                className="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            />
+                        </div>
                     </div>
-                </div>
+                )}
 
                 {/* Status Filter */}
                 {showStatusFilter && (

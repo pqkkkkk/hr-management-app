@@ -63,14 +63,16 @@ interface BannerProps {
 
 const ActivityBanner: React.FC<BannerProps> = ({ activity }) => {
     const status = statusConfig[activity.status] || statusConfig[ActivityStatus.DRAFT];
+    const [imgError, setImgError] = useState(false);
 
     return (
         <div className="h-48 md:h-64 bg-gradient-to-r from-blue-500 to-purple-600 relative">
-            {activity.bannerUrl ? (
+            {!imgError && activity.bannerUrl ? (
                 <img
                     src={activity.bannerUrl}
                     alt={activity.name}
                     className="w-full h-full object-cover"
+                    onError={() => setImgError(true)}
                 />
             ) : (
                 <div className="absolute inset-0 flex items-center justify-center">
@@ -376,7 +378,7 @@ const ActivityDetailPage: React.FC = () => {
     const [expandedLogId, setExpandedLogId] = useState<string | null>(null);
 
     const canManageActivity =
-        user?.role === "MANAGER" || user?.role === "HR" || user?.role === "ADMIN";
+        user?.role === "MANAGER" || user?.role === "ADMIN";
     const canRegister = activity?.status === ActivityStatus.OPEN || activity?.status === ActivityStatus.IN_PROGRESS;
 
     // Fetch activity details

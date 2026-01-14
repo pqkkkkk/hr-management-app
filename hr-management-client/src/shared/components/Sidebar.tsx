@@ -13,7 +13,6 @@ const Sidebar: React.FC = () => {
       return <EmployeeSidebar />;
     case 'MANAGER':
       return <ManagerSidebar />;
-    case 'HR':
     case 'ADMIN':
       return <AdminSidebar />;
     default:

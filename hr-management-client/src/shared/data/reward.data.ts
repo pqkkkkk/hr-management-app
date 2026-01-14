@@ -75,7 +75,7 @@ export const mockRewardPrograms: RewardProgram[] = [
         endDate: "2024-12-31T23:59:59.999Z",
         status: "ACTIVE",
         defaultGivingBudget: 10000,
-        bannerUrl: "https://example.com/banner1.jpg",
+        bannerUrl: "https://storage.googleapis.com/hr-management-bucket/reward-program-banner.jpeg",
     },
     {
         rewardProgramId: "program-004",

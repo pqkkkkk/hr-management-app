@@ -243,18 +243,18 @@ export class MockProfileApi implements ProfileApi {
 }
 
 export class RestProfileApi implements ProfileApi {
-  updateProfileForEmployee(
+  async updateProfileForEmployee(
     userId: string,
     req: UpdateProfileRequestForEmployee
   ): Promise<ApiResponse<User>> {
-    const response = springApiClient.patch<ApiResponse<User>>(`/users/${userId}/for-employee`, req);
+    const response = await springApiClient.patch<ApiResponse<User>>(`/users/${userId}/for-employee`, req);
     return response;
   }
-  updateProfileForHR(
+  async updateProfileForHR(
     userId: string,
     req: UpdateProfileRequestForHR
   ): Promise<ApiResponse<User>> {
-    const response = springApiClient.patch<ApiResponse<User>>(`/users/${userId}/for-hr`, req);
+    const response = await springApiClient.patch<ApiResponse<User>>(`/users/${userId}/for-hr`, req);
     return response;
   }
 
@@ -267,8 +267,8 @@ export class RestProfileApi implements ProfileApi {
     return response;
   }
 
-  getProfileById(id: string): Promise<ApiResponse<User>> {
-    const response = springApiClient.get<ApiResponse<User>>(`/users/${id}`);
+  async getProfileById(id: string): Promise<ApiResponse<User>> {
+    const response = await springApiClient.get<ApiResponse<User>>(`/users/${id}`);
 
     return response;
   }

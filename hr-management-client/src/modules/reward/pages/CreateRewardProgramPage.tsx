@@ -6,9 +6,12 @@ import StatusCard from "../components/StatusCard";
 import { RewardProgramFormData } from "../types/rewardForm";
 import { toast } from "react-toastify";
 import { useApi } from "contexts/ApiContext";
+import { useNavigate } from "react-router-dom";
 
 const CreateRewardProgramPage: React.FC = () => {
+  const navigate = useNavigate();
   const { rewardApi } = useApi();
+
   const [request, setRequest] = useState<RewardProgramFormData>({
     name: "",
     description: "",
@@ -55,6 +58,7 @@ const CreateRewardProgramPage: React.FC = () => {
       const response = await rewardApi.createRewardProgram(request);
       if (response) {
         toast.success("Đợt khen thưởng đã được tạo và kích hoạt thành công!");
+        navigate("/rewards/programs/current-active");
       } else {
         toast.error("Có lỗi xảy ra khi tạo đợt khen thưởng. Vui lòng thử lại.");
       }

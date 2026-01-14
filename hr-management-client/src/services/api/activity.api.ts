@@ -461,74 +461,74 @@ export class MockActivityApi implements ActivityApi {
 // ========== REST API IMPLEMENTATION ==========
 
 export class RestActivityApi implements ActivityApi {
-    getParticipantByActivityIdAndEmployeeId(activityId: string, employeeId: string): Promise<ApiResponse<ActivityParticipant>> {
-        return dotnetApiClient.get(`/activity-participants`, { params: { activityId, employeeId } });
+    async getParticipantByActivityIdAndEmployeeId(activityId: string, employeeId: string): Promise<ApiResponse<ActivityParticipant>> {
+        return await dotnetApiClient.get(`/activity-participants`, { params: { activityId, employeeId } });
     }
     async getActivities(employeeId?: string, filter?: ActivityFilter): Promise<ApiResponse<Page<Activity>>> {
-        return dotnetApiClient.get(`/activities`, { params: { ...filter, employeeId } });
+        return await dotnetApiClient.get(`/activities`, { params: { ...filter, employeeId } });
     }
 
     async getMyActivities(employeeId: string, filter?: ActivityFilter): Promise<ApiResponse<Page<Activity>>> {
-        return dotnetApiClient.get(`/activities/me`, { params: { ...filter, employeeId } });
+        return await dotnetApiClient.get(`/activities/me`, { params: { ...filter, employeeId } });
     }
 
     async getActivityById(id: string, employeeId?: string): Promise<ApiResponse<ActivityDetailResponse>> {
-        return dotnetApiClient.get(`/activities/${id}`, { params: { employeeId } });
+        return await dotnetApiClient.get(`/activities/${id}`, { params: { employeeId } });
     }
 
     async createActivity(data: CreateActivityRequest): Promise<ApiResponse<Activity>> {
-        return dotnetApiClient.post(`/activities`, data);
+        return await dotnetApiClient.post(`/activities`, data);
     }
 
     async updateActivity(id: string, data: UpdateActivityRequest): Promise<ApiResponse<Activity>> {
-        return dotnetApiClient.put(`/activities/${id}`, data);
+        return await dotnetApiClient.put(`/activities/${id}`, data);
     }
 
     async deleteActivity(id: string): Promise<ApiResponse<void>> {
-        return dotnetApiClient.delete(`/activities/${id}`);
+        return await dotnetApiClient.delete(`/activities/${id}`);
     }
 
     async registerForActivity(activityId: string, req: RegisterActivityRequest): Promise<ApiResponse<void>> {
-        return dotnetApiClient.post(`/activities/${activityId}/register`, req);
+        return await dotnetApiClient.post(`/activities/${activityId}/register`, req);
     }
 
     async unregisterFromActivity(activityId: string, employeeId: string): Promise<ApiResponse<void>> {
-        return dotnetApiClient.delete(`/activities/${activityId}/unregister?employeeId=${employeeId}`);
+        return await dotnetApiClient.delete(`/activities/${activityId}/unregister?employeeId=${employeeId}`);
     }
 
     async updateActivityStatus(id: string, status: ActivityStatus): Promise<ApiResponse<Activity>> {
-        return dotnetApiClient.patch(`/activities/${id}/status`, { status });
+        return await dotnetApiClient.patch(`/activities/${id}/status`, { status });
     }
 
     async getActivityStatistics(id: string): Promise<ApiResponse<ActivityStatistics>> {
-        return dotnetApiClient.get(`/activities/${id}/statistics`);
+        return await dotnetApiClient.get(`/activities/${id}/statistics`);
     }
 
     async getActivityLeaderboard(id: string): Promise<ApiResponse<LeaderboardEntry[]>> {
-        return dotnetApiClient.get(`/activities/${id}/leaderboard`);
+        return await dotnetApiClient.get(`/activities/${id}/leaderboard`);
     }
 
     async getActivityLogs(filter?: ActivityLogFilter): Promise<ApiResponse<Page<ActivityLog>>> {
-        return dotnetApiClient.get(`/activity-logs`, { params: filter });
+        return await dotnetApiClient.get(`/activity-logs`, { params: filter });
     }
 
     async createActivityLog(data: CreateActivityLogRequest): Promise<ApiResponse<ActivityLog>> {
-        return dotnetApiClient.post(`/activity-logs`, data);
+        return await dotnetApiClient.post(`/activity-logs`, data);
     }
 
     async approveActivityLog(id: string, reviewerId: string): Promise<ApiResponse<ActivityLog>> {
-        return dotnetApiClient.patch(`/activity-logs/${id}/approve?reviewerId=${reviewerId}`);
+        return await dotnetApiClient.patch(`/activity-logs/${id}/approve?reviewerId=${reviewerId}`);
     }
 
     async rejectActivityLog(id: string, reviewerId: string, reason: string): Promise<ApiResponse<ActivityLog>> {
-        return dotnetApiClient.patch(`/activity-logs/${id}/reject?reviewerId=${reviewerId}`, { reason });
+        return await dotnetApiClient.patch(`/activity-logs/${id}/reject?reviewerId=${reviewerId}`, { reason });
     }
 
     async getActivityTemplates(): Promise<ApiResponse<ActivityTemplate[]>> {
-        return dotnetApiClient.get(`/activity-templates`);
+        return await dotnetApiClient.get(`/activity-templates`);
     }
 
     async getTemplateSchema(templateId: string): Promise<ApiResponse<ConfigSchemaResponse>> {
-        return dotnetApiClient.get(`/activity-templates/${templateId}/schema`);
+        return await dotnetApiClient.get(`/activity-templates/${templateId}/schema`);
     }
 }

@@ -24,10 +24,10 @@ public class RunningSimpleConfigProvider : IActivityConfigProvider
         {
             Fields = new List<ConfigField>
             {
-                new("min_pace", "number", "Pace tối thiểu (phút/km)", 4.0, true,
-                    "Pace tối thiểu cho phép. Pace = thời gian / khoảng cách"),
-                new("max_pace", "number", "Pace tối đa (phút/km)", 15.0, true,
-                    "Pace tối đa cho phép"),
+                new("min_pace", "number", "Pace nhanh nhất (phút/km)", 4.0, true,
+                    "Pace nhanh nhất cho phép (số phút ít nhất để chạy 1km). Pace = thời gian / khoảng cách"),
+                new("max_pace", "number", "Pace chậm nhất (phút/km)", 15.0, true,
+                    "Pace chậm nhất cho phép (số phút nhiều nhất để chạy 1km)"),
                 new("min_distance_per_log", "number", "Khoảng cách tối thiểu/lần (km)", 1.0, true,
                     "Khoảng cách tối thiểu cho mỗi lần ghi nhận"),
                 new("max_distance_per_day", "number", "Khoảng cách tối đa/ngày (km)", 42.0, true,

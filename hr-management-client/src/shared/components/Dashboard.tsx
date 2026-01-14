@@ -13,8 +13,6 @@ const Dashboard: React.FC = () => {
       return <EmployeeDashboard />;
     case 'MANAGER':
       return <ManagerDashboard />;
-    case 'HR':
-      return <AdminDashboard />;
     case 'ADMIN':
       return <AdminDashboard />;
     default:

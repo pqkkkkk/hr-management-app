@@ -9,18 +9,18 @@ import EmployeePersonalUpdatePage from "./EmployeePersonalUpdatePage"
 export const ProfileRoutes = (
     <Route path="profile">
         <Route path="users" element={
-            <ProtectedRoute allowedRoles={["ADMIN", "HR", "MANAGER"]}>
+            <ProtectedRoute allowedRoles={["ADMIN", "MANAGER"]}>
                 <EmployeeListPage />
             </ProtectedRoute>
         }
         />
         <Route path="users/:userId/for-hr" element={
-            <ProtectedRoute allowedRoles={["ADMIN", "HR", "MANAGER"]}>
+            <ProtectedRoute allowedRoles={["ADMIN", "MANAGER"]}>
                 <EmployeeUpdatePage />
             </ProtectedRoute>
         } />
         <Route path="users/for-employee" element={
-            <ProtectedRoute allowedRoles={["EMPLOYEE", "MANAGER", "HR", "ADMIN"]}>
+            <ProtectedRoute allowedRoles={["EMPLOYEE", "MANAGER", "ADMIN"]}>
                 <EmployeePersonalUpdatePage />
             </ProtectedRoute>
         } />

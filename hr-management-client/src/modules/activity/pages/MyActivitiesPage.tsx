@@ -12,6 +12,7 @@ const MyActivitiesPage: React.FC = () => {
             showStatusFilter={false}
             showCreateButton={false}
             myActivitiesOnly={true}
+            showSearchFilter={false}
         />
     );
 };

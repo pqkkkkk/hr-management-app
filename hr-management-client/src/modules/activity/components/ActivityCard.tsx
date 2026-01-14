@@ -106,9 +106,10 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
     const navigate = useNavigate();
     const { user } = useAuth();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [imgError, setImgError] = useState(false);
 
     const status = statusConfig[activity.status] || statusConfig[ActivityStatus.DRAFT];
-    const isAdmin = user?.role === "MANAGER" || user?.role === "HR" || user?.role === "ADMIN";
+    const isAdmin = user?.role === "MANAGER" || user?.role === "ADMIN";
     const canRegister = activity.status === ActivityStatus.OPEN || activity.status === ActivityStatus.IN_PROGRESS;
 
     const formatDate = (dateString: string) => {
@@ -172,11 +173,12 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
         >
             {/* Banner */}
             <div className="h-40 bg-gradient-to-r from-blue-500 to-purple-600 relative overflow-hidden">
-                {activity.bannerUrl ? (
+                {!imgError && activity.bannerUrl ? (
                     <img
                         src={activity.bannerUrl}
                         alt={activity.name}
                         className="w-full h-full object-cover"
+                        onError={() => setImgError(true)}
                     />
                 ) : (
                     <div className="absolute inset-0 flex items-center justify-center">

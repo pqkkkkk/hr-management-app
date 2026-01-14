@@ -94,7 +94,11 @@ const RequestDetailPage: React.FC = () => {
         user.userId
       );
 
-      if (res && res.success) setRequest(res.data);
+      if (res && res.success) {
+        setRequest(res.data);
+        toast.success("Duyệt yêu cầu thành công");
+        navigate(-1);
+      }
     } catch (err) {
       const errorMessage =
         err?.response?.data?.message ||
@@ -115,9 +119,18 @@ const RequestDetailPage: React.FC = () => {
         user.userId,
         reason
       );
-      if (res && res.success) setRequest(res.data);
+      if (res && res.success) {
+        setRequest(res.data);
+        toast.success("Từ chối yêu cầu thành công");
+        navigate(-1);
+      }
     } catch (err) {
-      toast.error(err?.message || "Không thể từ chối yêu cầu");
+      const errorMessage =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Có lỗi xảy ra khi từ chối yêu cầu";
+
+      toast.error(errorMessage);
     } finally {
       closeReject();
     }
@@ -130,9 +143,18 @@ const RequestDetailPage: React.FC = () => {
         request.requestId,
         data.delegateToId
       );
-      if (res && res.success) setRequest(res.data);
+      if (res && res.success) {
+        setRequest(res.data);
+        toast.success("Yêu cầu đã được ủy quyền");
+        navigate(-1);
+      }
     } catch (err) {
-      toast.error(err?.message || "Không thể ủy quyền");
+      const errorMessage =
+        err?.response?.data?.message ||
+        err?.message ||
+        "Có lỗi xảy ra khi ủy quyền";
+
+      toast.error(errorMessage);
     } finally {
       setIsDelegateOpen(false);
     }
@@ -578,27 +600,29 @@ const RequestDetailPage: React.FC = () => {
                   {request.status === RequestStatus.PENDING &&
                     user?.role !== "EMPLOYEE" ? (
                     <>
-                      <button
-                        onClick={() => setIsDelegateOpen(true)}
-                        className="px-3 py-2 flex items-center justify-center border rounded text-blue-600 bg-white"
-                        title="Ủy quyền"
-                      >
-                        <svg
-                          className="w-4 h-4"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          aria-hidden
+                      {user?.role === "MANAGER" && (
+                        <button
+                          onClick={() => setIsDelegateOpen(true)}
+                          className="px-3 py-2 flex items-center justify-center border rounded text-blue-600 bg-white"
+                          title="Ủy quyền"
                         >
-                          <path
-                            d="M12 11c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM4 20v-1c0-2.5 4-3.5 8-3.5s8 1 8 3.5V20"
-                            stroke="currentColor"
-                            strokeWidth="1.5"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
-                        </svg>
-                        Ủy quyền
-                      </button>
+                          <svg
+                            className="w-4 h-4"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden
+                          >
+                            <path
+                              d="M12 11c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM4 20v-1c0-2.5 4-3.5 8-3.5s8 1 8 3.5V20"
+                              stroke="currentColor"
+                              strokeWidth="1.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                          Ủy quyền
+                        </button>
+                      )}
 
                       <button
                         onClick={openReject}

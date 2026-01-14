@@ -26,7 +26,7 @@ const ActivityRoutes = (
         <Route
             path="activities/overview"
             element={
-                <ProtectedRoute allowedRoles={["MANAGER", "HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["MANAGER", "ADMIN"]}>
                     <ActivityOverviewPage />
                 </ProtectedRoute>
             }
@@ -36,7 +36,7 @@ const ActivityRoutes = (
         <Route
             path="activities/manage"
             element={
-                <ProtectedRoute allowedRoles={["HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
                     <AdminActivityListPage />
                 </ProtectedRoute>
             }
@@ -44,7 +44,7 @@ const ActivityRoutes = (
         <Route
             path="activities/create"
             element={
-                <ProtectedRoute allowedRoles={["HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
                     <CreateActivityPage />
                 </ProtectedRoute>
             }
@@ -52,7 +52,7 @@ const ActivityRoutes = (
         <Route
             path="activities/manage/:id/edit"
             element={
-                <ProtectedRoute allowedRoles={["HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["ADMIN"]}>
                     <EditActivityPage />
                 </ProtectedRoute>
             }
@@ -60,7 +60,7 @@ const ActivityRoutes = (
         <Route
             path="activities/pending-logs"
             element={
-                <ProtectedRoute allowedRoles={["MANAGER", "HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["MANAGER", "ADMIN"]}>
                     <PendingLogsPage />
                 </ProtectedRoute>
             }
@@ -68,7 +68,7 @@ const ActivityRoutes = (
         <Route
             path="activities/manage/:id/summary"
             element={
-                <ProtectedRoute allowedRoles={["MANAGER", "HR", "ADMIN"]}>
+                <ProtectedRoute allowedRoles={["MANAGER", "ADMIN"]}>
                     <ActivitySummaryPage />
                 </ProtectedRoute>
             }
